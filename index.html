@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>2D Boids — Wander, Seek, Evade</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root { color-scheme: dark light; }
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; grid-template-columns: 320px 1fr; font-family: system-ui, sans-serif; }
+    #panel {
+      padding: 14px 16px; border-right: 1px solid #4444;
+      display: grid; gap: 14px; align-content: start;
+      background: color-mix(in oklab, Canvas, CanvasText 2%);
+    }
+    fieldset { border: 1px solid #7775; border-radius: 10px; padding: 10px 12px; }
+    legend { padding: 0 6px; opacity: 0.8; }
+    .row { display: grid; grid-template-columns: 1fr max-content; gap: 8px; align-items: center; }
+    input[type="range"] { width: 100%; }
+    #canvas { width: 100%; height: 100%; display: block; background: #0b1020; }
+    .pill { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: #fff2; }
+    .hint { font-size: 12px; opacity: 0.8; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    label { user-select: none; }
+    button { padding: 8px 10px; border-radius: 8px; border: 1px solid #7775; background: transparent; cursor: pointer; }
+    button:active { transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <aside id="panel">
+    <h2 style="margin:0;">Boids Sandbox</h2>
+    <div class="hint">
+      Drag the <span class="swatch" style="background:#3aa3ff"></span>Seek target and the <span class="swatch" style="background:#ff4d4d"></span>Threat.
+      Sliders blend behaviours. Neighbourhood controls flocking radius.
+    </div>
+
+    <fieldset>
+      <legend>Behaviours</legend>
+      <div class="row">
+        <label for="wander">Wander</label>
+        <input id="wander" type="range" min="0" max="2" step="0.01" value="0.9">
+      </div>
+      <div class="row">
+        <label for="seek">Seek target</label>
+        <input id="seek" type="range" min="0" max="2" step="0.01" value="0.6">
+      </div>
+      <div class="row">
+        <label for="evade">Evade threat</label>
+        <input id="evade" type="range" min="0" max="2" step="0.01" value="0.9">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Flocking</legend>
+      <div class="row">
+        <label for="sep">Separation</label>
+        <input id="sep" type="range" min="0" max="2" step="0.01" value="1.0">
+      </div>
+      <div class="row">
+        <label for="ali">Alignment</label>
+        <input id="ali" type="range" min="0" max="2" step="0.01" value="0.6">
+      </div>
+      <div class="row">
+        <label for="coh">Cohesion</label>
+        <input id="coh" type="range" min="0" max="2" step="0.01" value="0.7">
+      </div>
+      <div class="row">
+        <label for="neigh">Neighbourhood</label>
+        <input id="neigh" type="range" min="10" max="200" step="1" value="48">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Scene</legend>
+      <div class="row">
+        <label for="count">Boids</label>
+        <input id="count" type="range" min="5" max="300" step="1" value="120">
+      </div>
+      <div class="row">
+        <label for="speed">Max speed</label>
+        <input id="speed" type="range" min="1" max="8" step="0.1" value="3.2">
+      </div>
+      <div class="row">
+        <label for="wrap">Edge wrap</label>
+        <input id="wrap" type="checkbox" checked>
+      </div>
+      <div class="row">
+        <label for="debug">Show debug</label>
+        <input id="debug" type="checkbox">
+      </div>
+      <button id="reset">Randomise</button>
+    </fieldset>
+
+    <div class="pill">Controls</div>
+    <div class="hint">
+      Drag blue dot to move the seek target. Drag red dot to move the threat.
+    </div>
+  </aside>
+
+  <canvas id="canvas"></canvas>
+  <script src="steeringbehaviours.js"></script>
+</body>
+</html>
